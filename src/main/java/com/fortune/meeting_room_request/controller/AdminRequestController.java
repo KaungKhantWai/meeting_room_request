@@ -10,10 +10,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.fortune.meeting_room_request.dto.request.RoomRequestApproveRequest;
-import com.fortune.meeting_room_request.dto.request.RoomRequestCancelRequest;
-import com.fortune.meeting_room_request.dto.request.RoomRequestRejectRequest;
-import com.fortune.meeting_room_request.dto.request.RoomRequestResponse;
+import com.fortune.meeting_room_request.dto.roomRequest.request.RoomRequestApproveRequest;
+import com.fortune.meeting_room_request.dto.roomRequest.request.RoomRequestCancelRequest;
+import com.fortune.meeting_room_request.dto.roomRequest.request.RoomRequestRejectRequest;
+import com.fortune.meeting_room_request.dto.roomRequest.response.RoomRequestResponse;
 import com.fortune.meeting_room_request.entity.RequestStatus;
 import com.fortune.meeting_room_request.service.RoomRequestService;
 

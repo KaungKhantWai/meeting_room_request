@@ -1,7 +1,6 @@
-package com.fortune.meeting_room_request.dto.request;
+package com.fortune.meeting_room_request.dto.roomRequest.request;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 import com.fasterxml.jackson.annotation.JsonFormat;

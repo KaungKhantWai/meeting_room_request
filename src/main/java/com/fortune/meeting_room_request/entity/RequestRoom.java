@@ -36,7 +36,7 @@ import lombok.Setter;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class RoomRequest {
+public class RequestRoom {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -1,6 +1,5 @@
-package com.fortune.meeting_room_request.dto.request;
+package com.fortune.meeting_room_request.dto.roomRequest.response;
 
-import java.time.LocalDate;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -8,7 +7,7 @@ import java.time.LocalTime;
 import com.fortune.meeting_room_request.dto.employee.EmployeeResponse;
 import com.fortune.meeting_room_request.dto.meetingroom.MeetingRoomSummaryResponse;
 import com.fortune.meeting_room_request.entity.RequestStatus;
-import com.fortune.meeting_room_request.entity.RoomRequest;
+import com.fortune.meeting_room_request.entity.RequestRoom;
 
 public record RoomRequestResponse(
         Long id,
@@ -31,7 +30,7 @@ public record RoomRequestResponse(
         LocalDateTime createdAt,
         LocalDateTime updatedAt) {
 
-    public static RoomRequestResponse from(RoomRequest r) {
+    public static RoomRequestResponse from(RequestRoom r) {
         MeetingRoomSummaryResponse room =
                 r.getRoom() == null ? null : MeetingRoomSummaryResponse.from(r.getRoom());
         return new RoomRequestResponse(

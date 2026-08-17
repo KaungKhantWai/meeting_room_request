@@ -8,14 +8,14 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import com.fortune.meeting_room_request.dto.employee.EmployeeResponse;
-import com.fortune.meeting_room_request.dto.request.RoomRequestApproveRequest;
-import com.fortune.meeting_room_request.dto.request.RoomRequestCancelRequest;
-import com.fortune.meeting_room_request.dto.request.RoomRequestCreateRequest;
-import com.fortune.meeting_room_request.dto.request.RoomRequestRejectRequest;
-import com.fortune.meeting_room_request.dto.request.RoomRequestResponse;
+import com.fortune.meeting_room_request.dto.roomRequest.request.RoomRequestApproveRequest;
+import com.fortune.meeting_room_request.dto.roomRequest.request.RoomRequestCancelRequest;
+import com.fortune.meeting_room_request.dto.roomRequest.request.RoomRequestCreateRequest;
+import com.fortune.meeting_room_request.dto.roomRequest.request.RoomRequestRejectRequest;
+import com.fortune.meeting_room_request.dto.roomRequest.response.RoomRequestResponse;
 import com.fortune.meeting_room_request.entity.MeetingRoom;
 import com.fortune.meeting_room_request.entity.RequestStatus;
-import com.fortune.meeting_room_request.entity.RoomRequest;
+import com.fortune.meeting_room_request.entity.RequestRoom;
 import com.fortune.meeting_room_request.exception.InvalidRequestStateException;
 import com.fortune.meeting_room_request.exception.ResourceNotFoundException;
 import com.fortune.meeting_room_request.exception.RoomAlreadyBookedException;
@@ -57,7 +57,7 @@ public class RoomRequestService {
             throw new RoomAlreadyBookedException(room.getId(), request.date(), request.startTime(), request.endTime());
         }
 
-        RoomRequest entity = RoomRequest.builder()
+        RequestRoom entity = RequestRoom.builder()
                 .room(room)
                 .employeeId(request.employeeId().trim())
                 .title(request.title().trim())
@@ -89,7 +89,7 @@ public class RoomRequestService {
 
     @Transactional
     public RoomRequestResponse cancelOwnRequest(Long requestId, String employeeId) {
-        RoomRequest request = getEntity(requestId);
+        RequestRoom request = getEntity(requestId);
         if (!request.getEmployeeId().trim().equalsIgnoreCase(employeeId.trim())) {
             throw new InvalidRequestStateException(
                     "Only the requesting employee can cancel this request");
@@ -109,7 +109,7 @@ public class RoomRequestService {
 
     @Transactional(readOnly = true)
     public List<RoomRequestResponse> getAllRequests(RequestStatus status) {
-        List<RoomRequest> requests = status == null
+        List<RequestRoom> requests = status == null
                 ? requestRepository.findAllByOrderByCreatedAtDesc()
                 : requestRepository.findByStatusOrderByCreatedAtDesc(status);
         return requests.stream().map(this::toResponse).toList();
@@ -117,7 +117,7 @@ public class RoomRequestService {
 
     @Transactional
     public RoomRequestResponse approveRequest(Long requestId, RoomRequestApproveRequest request) {
-        RoomRequest entity = getEntity(requestId);
+        RequestRoom entity = getEntity(requestId);
 
         if (entity.getStatus() != RequestStatus.PENDING) {
             throw new InvalidRequestStateException(
@@ -148,7 +148,7 @@ public class RoomRequestService {
 
     @Transactional
     public RoomRequestResponse rejectRequest(Long requestId, RoomRequestRejectRequest request) {
-        RoomRequest entity = getEntity(requestId);
+        RequestRoom entity = getEntity(requestId);
 
         if (entity.getStatus() != RequestStatus.PENDING) {
             throw new InvalidRequestStateException(
@@ -166,7 +166,7 @@ public class RoomRequestService {
 
     @Transactional
     public RoomRequestResponse cancelAsAdmin(Long requestId, RoomRequestCancelRequest request) {
-        RoomRequest entity = getEntity(requestId);
+        RequestRoom entity = getEntity(requestId);
 
         if (entity.getStatus() == RequestStatus.REJECTED || entity.getStatus() == RequestStatus.CANCELLED) {
             throw new InvalidRequestStateException(
@@ -184,7 +184,7 @@ public class RoomRequestService {
     // Helpers
     // ---------------------------------------------------------------------
 
-    private RoomRequest getEntity(Long requestId) {
+    private RequestRoom getEntity(Long requestId) {
         return requestRepository.findById(requestId)
                 .orElseThrow(() -> new ResourceNotFoundException("RoomRequest", requestId));
     }
@@ -198,7 +198,7 @@ public class RoomRequestService {
         }
     }
 
-    private RoomRequestResponse toResponse(RoomRequest request) {
+    private RoomRequestResponse toResponse(RequestRoom request) {
         EmployeeResponse employee = employeeOrNull(request.getEmployeeId());
         return RoomRequestResponse.from(request).withEmployee(employee);
     }

@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.fortune.meeting_room_request.dto.request.RoomRequestCreateRequest;
-import com.fortune.meeting_room_request.dto.request.RoomRequestResponse;
+import com.fortune.meeting_room_request.dto.roomRequest.request.RoomRequestCreateRequest;
+import com.fortune.meeting_room_request.dto.roomRequest.response.RoomRequestResponse;
 import com.fortune.meeting_room_request.service.RoomRequestService;
 
 import jakarta.validation.Valid;

@@ -9,9 +9,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.fortune.meeting_room_request.entity.RequestStatus;
-import com.fortune.meeting_room_request.entity.RoomRequest;
+import com.fortune.meeting_room_request.entity.RequestRoom;
 
-public interface RoomRequestRepository extends JpaRepository<RoomRequest, Long> {
+public interface RoomRequestRepository extends JpaRepository<RequestRoom, Long> {
 
     @Query("""
             SELECT COUNT(r) > 0
@@ -30,11 +30,11 @@ public interface RoomRequestRepository extends JpaRepository<RoomRequest, Long> 
                                           @Param("status") RequestStatus status,
                                           @Param("excludeRequestId") Long excludeRequestId);
 
-    List<RoomRequest> findByEmployeeIdOrderByCreatedAtDesc(String employeeId);
+    List<RequestRoom> findByEmployeeIdOrderByCreatedAtDesc(String employeeId);
 
-    List<RoomRequest> findByStatusOrderByCreatedAtDesc(RequestStatus status);
+    List<RequestRoom> findByStatusOrderByCreatedAtDesc(RequestStatus status);
 
-    List<RoomRequest> findAllByOrderByCreatedAtDesc();
+    List<RequestRoom> findAllByOrderByCreatedAtDesc();
 
-    List<RoomRequest> findByRoomIdAndStatus(Long roomId, RequestStatus status);
+    List<RequestRoom> findByRoomIdAndStatus(Long roomId, RequestStatus status);
 }

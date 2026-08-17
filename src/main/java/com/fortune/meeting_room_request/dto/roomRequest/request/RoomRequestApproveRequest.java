@@ -1,4 +1,4 @@
-package com.fortune.meeting_room_request.dto.request;
+package com.fortune.meeting_room_request.dto.roomRequest.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
